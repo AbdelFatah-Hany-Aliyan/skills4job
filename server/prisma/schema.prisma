@@ -1,0 +1,184 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model JobType {
+  jobTypeId String @id @default(uuid())
+  typeName String
+  description String?
+
+  jobSeekers JobSeekerProfile[]
+}
+
+model Location {
+  locationsId String @id @default(uuid())
+  country String
+  city String
+  district String
+  address String?
+  latitude Int?
+  longitude Int?
+
+  jobSeekers JobSeekerProfile[]
+}
+
+model JobSeekerProfile {
+  jobSeekerProfileId String @id @default(uuid())
+  headline String
+  professionalSummary String
+  yearsOfExpreience Int
+  openToWork Boolean @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+
+  workExperiences WorkExperience[]
+  educationRecords EducationRecord[]
+  resumes Resume[]
+
+  preferredJobTypeId String?
+  preferredJobType JobType? @relation(fields:[preferredJobTypeId], references:[jobTypeId])
+  preferredLocationId String?
+  preferredLocation Location? @relation(fields: [preferredLocationId], references:[locationsId])
+  userId String @unique
+  user User @relation(fields: [userId], references:[userId])
+
+}
+
+
+
+model User {
+  userId String @id @default(uuid())
+  email String @unique
+  phoneInt Int @unique
+  password String
+  active Boolean @default(true)
+  verified Boolean
+  access String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+
+  jobSeekerProfile JobSeekerProfile?
+
+  userRoles UserRoles[] @relation("UserRolesList")
+  assignedRoles UserRoles[] @relation("AssignedRolesList")
+  interests UserInterests[]
+
+}
+
+model EducationRecord {
+  educationId String @id @default(uuid())
+  institutionName String
+  degreeName String
+  fieldOfStudy String
+  startDate DateTime
+  endDate DateTime
+  grade String
+  description String
+  createdAt DateTime
+
+  jobSeekerProfileId String?
+  jobSeekerProfile JobSeekerProfile? @relation(fields:[jobSeekerProfileId], references:[jobSeekerProfileId])
+}
+
+model Resume {
+  resumeId String @id @default(uuid())
+  resumeName String
+  isDefault String
+  createdAt DateTime
+  updatedAt DateTime
+
+  jobSeekerProfileId String?
+  jobSeekerProfile JobSeekerProfile? @relation(fields:[jobSeekerProfileId], references:[jobSeekerProfileId])
+}
+
+model NotificationTemplates{
+  NotificationTemplatesId String @id @default(uuid())
+  templateCode String
+  channel String
+  bodyTemplate String
+  languageCode String
+  isActive Boolean
+
+  // relation with notificaiton table
+}
+
+model WorkExperience {
+  WorkExperienceId String @id @default(uuid())
+  companyName String
+  jobTitle String
+  employmentType String
+  startDate DateTime
+  endDate DateTime
+  isCurrent Boolean
+  description String
+  createdAt DateTime
+
+  jobSeekerProfileId String?
+  jobSeekerProfile JobSeekerProfile? @relation(fields: [jobSeekerProfileId], references:[jobSeekerProfileId])
+}
+
+model Permissions{
+  permissionId String @id @default(uuid())
+  permissionName String
+  description String
+  createdAt DateTime
+
+  rolePermissions RolePermissions[]
+}
+
+model Roles {
+  roleId String @id @default(uuid())
+  roleName String
+  description String
+  createdAt DateTime
+
+  userRoles UserRoles[]
+  rolePermissions RolePermissions[]
+}
+
+model ProfessionalInterests{
+  interestId String @id @default(uuid())
+  interestName String
+  description String
+
+  userInterests UserInterests[]
+}
+
+model RolePermissions {
+  roleId String
+  role Roles @relation(fields: [roleId], references:[roleId])
+  permissionId String
+  permission Permissions @relation(fields: [permissionId], references:[permissionId])
+  createdAt DateTime
+
+  @@id([roleId,permissionId])
+}
+
+model UserInterests {
+
+  userId String
+  user User @relation(fields: [userId], references:[userId])
+  interestId String
+  interests ProfessionalInterests @relation(fields: [interestId], references:[interestId])
+
+  createdAt DateTime
+
+  @@id([userId,interestId])
+}
+
+model UserRoles {
+  roleId String
+  role Roles @relation(fields: [roleId], references:[roleId])
+  userId String
+  user User @relation("UserRolesList",fields: [userId], references:[userId])
+  assignedAt DateTime
+  assignedById String
+  assignedBy User @relation("AssignedRolesList",fields: [assignedById], references:[userId])
+
+  @@id([roleId,userId])
+}
