@@ -1,12 +1,13 @@
-import { useState } from 'react'
-
 import './App.css'
+import ManagmentCard from './components/managmentCard'
+import HomeEmployer from './pages/HomeEmployer'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
-    <div></div>
+    <div>
+      <HomeEmployer/>
+    </div>
   )
 }
 
