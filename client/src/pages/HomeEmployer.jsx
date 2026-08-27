@@ -1,6 +1,7 @@
 
 import jobSeeker1 from '../assets/jobseeker1.jpg'
 import jobSeeker2 from '../assets/jobseeker2.jpg'
+import employerGate from '../assets/employerGate.jpg'
 
 import JobSeekerCard from '../components/jobSeekerCard'
 import ManagmentCard from '../components/managmentCard'
@@ -89,11 +90,11 @@ function HomeEmployer (){
                 </div>
 
                 <img
-                    src={jobSeeker1}
+                    src={employerGate}
                     alt=''
                     width={576}
-                    height={500}
-                    className='rounded-xl drop-shadow-xl shadow-black blur-[0.5px]'
+                    height={550}
+                    className='w-xl h-125 rounded-xl drop-shadow-xl shadow-black blur-[0.5px]'
                 />
             </div>
 
