@@ -53,11 +53,15 @@ model JobSeekerProfile {
 
 model User {
   userId String @id @default(uuid())
+  firstName String
+  lastName String
   email String @unique
-  phoneInt Int @unique
+  phone String? @unique
   password String
   active Boolean @default(true)
-  verified Boolean
+  verified Boolean @default(false)
+  verificationToken       String?
+  verificationTokenExpiry DateTime?
   access String
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now())
@@ -135,7 +139,7 @@ model Roles {
   roleId String @id @default(uuid())
   roleName String
   description String
-  createdAt DateTime
+  createdAt DateTime @default(now())
 
   userRoles UserRoles[]
   rolePermissions RolePermissions[]
@@ -176,9 +180,9 @@ model UserRoles {
   role Roles @relation(fields: [roleId], references:[roleId])
   userId String
   user User @relation("UserRolesList",fields: [userId], references:[userId])
-  assignedAt DateTime
-  assignedById String
-  assignedBy User @relation("AssignedRolesList",fields: [assignedById], references:[userId])
+  assignedAt DateTime @default(now())
+  assignedById String?
+  assignedBy User? @relation("AssignedRolesList",fields: [assignedById], references:[userId])
 
   @@id([roleId,userId])
 }
